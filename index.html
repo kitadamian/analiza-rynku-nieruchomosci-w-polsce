@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analiza Rynku Nieruchomości w Polsce</title>
+    <style>
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-card: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #dee2e6;
+            --accent-color: #0d6efd;
+            --accent-hover: #0a58ca;
+            --success-color: #198754;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --shadow: 0 2px 8px rgba(0,0,0,0.1);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-card: #2d2d2d;
+            --text-primary: #e9ecef;
+            --text-secondary: #adb5bd;
+            --border-color: #495057;
+            --accent-color: #3d8bfd;
+            --accent-hover: #6ea8fe;
+            --shadow: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-hover: 0 4px 16px rgba(0,0,0,0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .theme-toggle {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        section {
+            margin-bottom: 3rem;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-2px);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .calculator {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-color);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+        }
+
+        button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        }
+
+        .result {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--success-color);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .result h4 {
+            color: var(--success-color);
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: var(--accent-color);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: var(--bg-secondary);
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: rgba(13, 110, 253, 0.1);
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .alert-warning {
+            background: rgba(255, 193, 7, 0.1);
+            border-color: var(--warning-color);
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: rgba(220, 53, 69, 0.1);
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+
+        .forecast-item {
+            background: var(--bg-card);
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .author-info {
+            margin-top: 1rem;
+        }
+
+        .author-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .author-info a:hover {
+            text-decoration: underline;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .scenario-card {
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .scenario-card:hover {
+            border-color: var(--accent-color);
+            transform: scale(1.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-success {
+            background: rgba(25, 135, 84, 0.2);
+            color: var(--success-color);
+        }
+
+        .badge-warning {
+            background: rgba(255, 193, 7, 0.2);
+            color: #856404;
+        }
+
+        .badge-danger {
+            background: rgba(220, 53, 69, 0.2);
+            color: var(--danger-color);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+
+        .disclaimer {
+            background: rgba(255, 193, 7, 0.1);
+            border: 1px solid var(--warning-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+            transition: width 0.5s;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div>
+                    <h1>🏠 Analiza Rynku Nieruchomości w Polsce</h1>
+                    <p class="subtitle">Kompleksowe informacje dla kupujących, inwestorów i rodzin</p>
+                </div>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙 Tryb ciemny</button>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#sytuacja">Sytuacja rynkowa</a></li>
+                <li><a href="#demografia">Demografia</a></li>
+                <li><a href="#ceny">Ceny mieszkań</a></li>
+                <li><a href="#kredyty">Kredyty</a></li>
+                <li><a href="#kalkulator">Kalkulator</a></li>
+                <li><a href="#spoleczne">Mieszkania społeczne</a></li>
+                <li><a href="#prognozy">Prognozy</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="disclaimer">
+            <strong>⚠️ Uwaga:</strong> Ta strona ma charakter edukacyjny i informacyjny. Dane przedstawione na tej stronie są przykładowe i oparte na ogólnych trendach rynkowych. Dla aktualnych informacji skontaktuj się z doradcą finansowym, bankiem lub sprawdź oficjalne źródła (GUS, NBP, portale nieruchomości).
+        </div>
+
+        <section id="sytuacja">
+            <h2>📊 Aktualna sytuacja na rynku nieruchomości</h2>
+            
+            <div class="grid">
+                <div class="stat-box">
+                    <div class="stat-number">~12 000 zł/m²</div>
+                    <div class="stat-label">Średnia cena mieszkania w Warszawie</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">~9 500 zł/m²</div>
+                    <div class="stat-label">Średnia cena w Krakowie</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">~8 500 zł/m²</div>
+                    <div class="stat-label">Średnia cena we Wrocławiu</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">~7 000 zł/m²</div>
+                    <div class="stat-label">Średnia cena w mniejszych miastach</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Kluczowe trendy rynkowe</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Wzrost cen:</strong> Ceny mieszkań w dużych miastach wzrosły o 15-25% w ciągu ostatnich 2 lat</li>
+                    <li><strong>Ograniczona podaż:</strong> Brak nowych inwestycji w atrakcyjnych lokalizacjach</li>
+                    <li><strong>Wysokie stopy procentowe:</strong> Utrudniają dostęp do kredytów hipotecznych</li>
+                    <li><strong>Wzrost kosztów budowy:</strong> Materiały i robocizna drożeją o 10-20% rocznie</li>
+                    <li><strong>Zmiana preferencji:</strong> Rosnące zainteresowanie mieszkaniami z ogrodami i balkonami</li>
+                </ul>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>💡 Wskazówka:</strong> Rynek nieruchomości jest silnie zróżnicowany regionalnie. Ceny w Warszawie, Krakowie czy Wrocławiu mogą być 2-3 razy wyższe niż w mniejszych miejscowościach.
+            </div>
+        </section>
+
+        <section id="demografia">
+            <h2>👥 Sytuacja demograficzna i zapotrzebowanie</h2>
+            
+            <div class="card">
+                <h3>Struktura popytu na mieszkania</h3>
+                <div class="grid" style="margin-top: 1rem;">
+                    <div>
+                        <h4>Młode osoby (25-35 lat)</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 35%;"></div>
+                        </div>
+                        <small>35% popytu - kawalerki i mieszkania 2-pokojowe</small>
+                    </div>
+                    <div>
+                        <h4>Rodziny (35-50 lat)</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                        <small>40% popytu - mieszkania 3-4 pokojowe</small>
+                    </div>
+                    <div>
+                        <h4>Inwestorzy</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 15%;"></div>
+                        </div>
+                        <small>15% popytu - mieszkania na wynajem</small>
+                    </div>
+                    <div>
+                        <h4>Seniorzy</h4>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 10%;"></div>
+                        </div>
+                        <small>10% popytu - mniejsze, dostępne mieszkania</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Wyzwania demograficzne</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Starzejące się społeczeństwo:</strong> Rosnąca liczba osób starszych potrzebuje dostępnych mieszkań</li>
+                    <li><strong>Migracja do miast:</strong> Kontynuacja trendu urbanizacji, szczególnie do metropolii</li>
+                    <li><strong>Zmiana struktury rodzin:</strong> Więcej gospodarstw jednoosobowych i bezdzietnych</li>
+                    <li><strong>Emigracja zarobkowa:</strong> Wpływ na popyt w mniejszych miejscowościach</li>
+                    <li><strong>Programy rządowe:</strong> "Bezpieczny Kredyt 2%", "Kredyt na Start" - wpływ na dostępność</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Deficyt mieszkaniowy</h3>
+                <p>Szacuje się, że w Polsce brakuje około <strong>1,5-2 milionów mieszkań</strong>. Największy deficyt występuje w:</p>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li>Dużych miastach (Warszawa, Kraków, Wrocław, Gdańsk, Poznań)</li>
+                    <li>Miejscowościach akademickich</li>
+                    <li>Regionach przemysłowych z wysokim zatrudnieniem</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="ceny">
+            <h2>💰 Ceny mieszkań i czas potrzebny na zakup</h2>
+            
+            <div class="card">
+                <h3>Ile lat trzeba oszczędzać na mieszkanie?</h3>
+                <p style="margin-bottom: 1rem;">Przy założeniu, że rodzina oszczędza 20% dochodów:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Miasto</th>
+                            <th>Mieszkanie 50m²</th>
+                            <th>Mieszkanie 70m²</th>
+                            <th>Lata oszczędzania*</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Warszawa</td>
+                            <td>600 000 zł</td>
+                            <td>840 000 zł</td>
+                            <td>15-20 lat</td>
+                        </tr>
+                        <tr>
+                            <td>Kraków</td>
+                            <td>475 000 zł</td>
+                            <td>665 000 zł</td>
+                            <td>12-16 lat</td>
+                        </tr>
+                        <tr>
+                            <td>Wrocław</td>
+                            <td>425 000 zł</td>
+                            <td>595 000 zł</td>
+                            <td>11-14 lat</td>
+                        </tr>
+                        <tr>
+                            <td>Poznań</td>
+                            <td>375 000 zł</td>
+                            <td>525 000 zł</td>
+                            <td>10-13 lat</td>
+                        </tr>
+                        <tr>
+                            <td>Łódź</td>
+                            <td>325 000 zł</td>
+                            <td>455 000 zł</td>
+                            <td>8-11 lat</td>
+                        </tr>
+                        <tr>
+                            <td>Mniejsze miasta</td>
+                            <td>250 000 zł</td>
+                            <td>350 000 zł</td>
+                            <td>6-9 lat</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <small style="color: var(--text-secondary);">*Przy założeniu średnich zarobków i oszczędzania 20% dochodu</small>
+            </div>
+
+            <div class="alert alert-warning">
+                <strong>⚠️ Ważne:</strong> Bez kredytu hipotecznego zakup mieszkania jest dla większości Polaków niemożliwy. Średni czas oszczędzania na wkład własny (10-20% wartości) to 3-7 lat.
+            </div>
+        </section>
+
+        <section id="kredyty">
+            <h2>🏦 Oferty kredytowe i finansowanie</h2>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="showTab('kredyty-tab')">Kredyty hipoteczne</div>
+                <div class="tab" onclick="showTab('programy-tab')">Programy rządowe</div>
+                <div class="tab" onclick="showTab('porownanie-tab')">Porównanie ofert</div>
+            </div>
+
+            <div id="kredyty-tab" class="tab-content active">
+                <div class="card">
+                    <h3>Aktualne warunki kredytów hipotecznych</h3>
+                    <div class="grid" style="margin-top: 1rem;">
+                        <div>
+                            <h4>Oprocentowanie stałe</h4>
+                            <p style="font-size: 1.5rem; color: var(--accent-color); font-weight: bold;">6,5% - 8,5%</p>
+                            <small>Okres stały: 5-10 lat</small>
+                        </div>
+                        <div>
+                            <h4>Oprocentowanie zmienne</h4>
+                            <p style="font-size: 1.5rem; color: var(--accent-color); font-weight: bold;">7,0% - 9,0%</p>
+                            <small>WIBOR + marża banku</small>
+                        </div>
+                        <div>
+                            <h4>Wkład własny</h4>
+                            <p style="font-size: 1.5rem; color: var(--accent-color); font-weight: bold;">10% - 20%</p>
+                            <small>Minimum wymagane przez banki</small>
+                        </div>
+                        <div>
+                            <h4>Okres kredytowania</h4>
+                            <p style="font-size: 1.5rem; color: var(--accent-color); font-weight: bold;">do 35 lat</p>
+                            <small>Maksymalny wiek kredytobiorcy: 70-75 lat</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Przykładowe koszty kredytu</h3>
+                    <p style="margin-bottom: 1rem;">Kredyt 400 000 zł na 30 lat:</p>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Oprocentowanie</th>
+                                <th>Rata miesięczna</th>
+                                <th>Całkowity koszt</th>
+                                <th>Odsetki</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>6,5%</td>
+                                <td>2 529 zł</td>
+                                <td>910 440 zł</td>
+                                <td>510 440 zł</td>
+                            </tr>
+                            <tr>
+                                <td>7,5%</td>
+                                <td>2 797 zł</td>
+                                <td>1 006 920 zł</td>
+                                <td>606 920 zł</td>
+                            </tr>
+                            <tr>
+                                <td>8,5%</td>
+                                <td>3 079 zł</td>
+                                <td>1 108 440 zł</td>
+                                <td>708 440 zł</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="programy-tab" class="tab-content">
+                <div class="card">
+                    <h3>Programy wsparcia rządowego</h3>
+                    
+                    <div style="margin-top: 1rem;">
+                        <h4>🏠 Bezpieczny Kredyt 2%</h4>
+                        <p><span class="badge badge-success">Aktywny</span></p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Oprocentowanie: 2% przez pierwsze 10 lat</li>
+                            <li>Maksymalna kwota: 600 000 zł (singiel), 800 000 zł (rodzina)</li>
+                            <li>Limity cenowe za m² w zależności od miasta</li>
+                            <li>Wymagania: wiek 18-35 lat, brak własnego mieszkania</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4>🏗️ Kredyt na Start</h4>
+                        <p><span class="badge badge-warning">Planowany</span></p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Dofinansowanie do wkładu własnego</li>
+                            <li>Wsparcie dla młodych rodzin</li>
+                            <li>Szczegóły do potwierdzenia</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4>👨‍👩‍👧‍👦 Rodzinny Kredyt Mieszkaniowy</h4>
+                        <p><span class="badge badge-success">Aktywny</span></p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Ulga podatkowa od odsetek kredytowych</li>
+                            <li>Dla rodzin z dziećmi</li>
+                            <li>Maksymalna kwota odliczenia: 6 000 zł rocznie</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="porownanie-tab" class="tab-content">
+                <div class="card">
+                    <h3>Porównanie ofert banków</h3>
+                    <div class="alert alert-info">
+                        <strong>💡 Wskazówka:</strong> Przedstawione oferty są przykładowe. Aktualne warunki sprawdź bezpośrednio w bankach lub u doradcy kredytowego.
+                    </div>
+                    
+                    <table style="margin-top: 1rem;">
+                        <thead>
+                            <tr>
+                                <th>Bank</th>
+                                <th>Oprocentowanie</th>
+                                <th>Marża</th>
+                                <th>Prowizja</th>
+                                <th>Wkład własny</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Bank A</td>
+                                <td>7,2%</td>
+                                <td>1,8%</td>
+                                <td>0%</td>
+                                <td>10%</td>
+                            </tr>
+                            <tr>
+                                <td>Bank B</td>
+                                <td>7,5%</td>
+                                <td>2,0%</td>
+                                <td>1%</td>
+                                <td>20%</td>
+                            </tr>
+                            <tr>
+                                <td>Bank C</td>
+                                <td>7,0%</td>
+                                <td>1,9%</td>
+                                <td>2%</td>
+                                <td>10%</td>
+                            </tr>
+                            <tr>
+                                <td>Bank D</td>
+                                <td>7,8%</td>
+                                <td>2,2%</td>
+                                <td>0%</td>
+                                <td>15%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="kalkulator">
+            <h2>🧮 Kalkulator zdolności kredytowej</h2>
+            
+            <div class="calculator">
+                <h3>Oblicz swoją zdolność kredytową</h3>
+                <p style="margin-bottom: 1.5rem; color: var(--text-secondary);">Wprowadź swoje dane, aby oszacować maksymalną kwotę kredytu</p>
+                
+                <div class="grid">
+                    <div class="form-group">
+                        <label for="income">Miesięczny dochód netto (zł)</label>
+                        <input type="number" id="income" placeholder="np. 6000" value="6000">
+                    </div>
+                    <div class="form-group">
+                        <label for="expenses">Miesięczne wydatki (zł)</label>
+                        <input type="number" id="expenses" placeholder="np. 2000" value="2000">
+                    </div>
+                    <div class="form-group">
+                        <label for="downpayment">Wkład własny (zł)</label>
+                        <input type="number" id="downpayment" placeholder="np. 100000" value="100000">
+                    </div>
+                    <div class="form-group">
+                        <label for="period">Okres kredytowania (lat)</label>
+                        <select id="period">
+                            <option value="20">20 lat</option>
+                            <option value="25">25 lat</option>
+                            <option value="30" selected>30 lat</option>
+                            <option value="35">35 lat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rate">Oprocentowanie (%)</label>
+                        <input type="number" id="rate" step="0.1" placeholder="np. 7.5" value="7.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="persons">Liczba osób w gospodarstwie</label>
+                        <select id="persons">
+                            <option value="1">1 osoba</option>
+                            <option value="2" selected>2 osoby</option>
+                            <option value="3">3 osoby</option>
+                            <option value="4">4 osoby</option>
+                            <option value="5+">5+ osób</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="calculateCredit()">Oblicz zdolność kredytową</button>
+                
+                <div id="result" class="result" style="display: none;">
+                    <h4>Wynik analizy</h4>
+                    <div id="resultContent"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="spoleczne">
+            <h2>🏘️ Mieszkania społeczne, komunalne i na wynajem</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>🏢 Mieszkania komunalne</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Wynajmowane przez gminy</li>
+                        <li>Niskie czynsze (500-1500 zł)</li>
+                        <li>Długi czas oczekiwania (2-10 lat)</li>
+                        <li>Wymagania dochodowe</li>
+                        <li>Ograniczona dostępność</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🏠 Mieszkania społeczne (TBS)</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Towarzystwa Budownictwa Społecznego</li>
+                        <li>Czynsze: 1000-2500 zł</li>
+                        <li>Możliwość wykupu po latach</li>
+                        <li>Wymagania: dochód, brak własnego mieszkania</li>
+                        <li>Partycypacja w kosztach budowy</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>🔑 Mieszkania na wynajem prywatne</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Warszawa: 2500-5000 zł</li>
+                        <li>Kraków/Wrocław: 2000-4000 zł</li>
+                        <li>Mniejsze miasta: 1500-2500 zł</li>
+                        <li>Elastyczność, brak zobowiązań długoterminowych</li>
+                        <li>Brak budowania własnego kapitału</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Pomoc w znalezieniu mieszkania społecznego</h3>
+                <ol style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Złóż wniosek do gminy</strong> - wydział mieszkaniowy urzędu miasta/gminy</li>
+                    <li><strong>Spełnij kryteria dochodowe</strong> - maksymalny dochód na osobę w rodzinie</li>
+                    <li><strong>Brak własnego mieszkania</strong> - w danej miejscowości lub okolicy</li>
+                    <li><strong>Sytuacja życiowa</strong> - rodzina z dziećmi, osoby starsze, niepełnosprawne</li>
+                    <li><strong>Zameldowanie</strong> - często wymagane wieloletnie zameldowanie w gminie</li>
+                </ol>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>💡 Wskazówka:</strong> W wielu miastach istnieją programy wsparcia dla młodych rodzin, seniorów i osób w trudnej sytuacji życiowej. Sprawdź ofertę swojego urzędu miasta!
+            </div>
+        </section>
+
+        <section id="prognozy">
+            <h2>📈 Prognozy i scenariusze rozwoju rynku</h2>
+            
+            <div class="tabs">
+                <div class="tab active" onclick="showForecastTab('prognozy-tab')">Prognozy cen</div>
+                <div class="tab" onclick="showForecastTab('stopy-tab')">Stopy procentowe</div>
+                <div class="tab" onclick="showForecastTab('inflacja-tab')">Inflacja</div>
+                <div class="tab" onclick="showForecastTab('gospodarka-tab')">Gospodarka</div>
+            </div>
+
+            <div id="prognozy-tab" class="tab-content active forecast-content">
+                <div class="card">
+                    <h3>Prognozy cen nieruchomości 2026-2028</h3>
+                    
+                    <div class="forecast-item">
+                        <h4>📊 Scenariusz optymistyczny</h4>
+                        <p><span class="badge badge-success">Wzrost cen: 5-10% rocznie</span></p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Obniżenie stóp procentowych</li>
+                            <li>Wzrost akcji kredytowej</li>
+                            <li>Programy rządowe wspierające popyt</li>
+                            <li>Stabilna sytuacja gospodarcza</li>
+                        </ul>
+                    </div>
+
+                    <div class="forecast-item">
+                        <h4>📊 Scenariusz bazowy</h4>
+                        <p><span class="badge badge-warning">Wzrost cen: 3-5% rocznie</span></p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Umiarkowane zmiany stóp procentowych</li>
+                            <li>Stabilny popyt przy ograniczonej podaży</li>
+                            <li>Kontynuacja programów rządowych</li>
+                            <li>Umiarkowany wzrost kosztów budowy</li>
+                        </ul>
+                    </div>
+
+                    <div class="forecast-item">
+                        <h4>📊 Scenariusz pesymistyczny</h4>
+                        <p><span class="badge badge-danger">Stagnacja lub spadek cen: -5% do +2%</span></p>
+                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                            <li>Wzrost stóp procentowych</li>
+                            <li>Spowolnienie gospodarcze</li>
+                            <li>Wzrost bezrobocia</li>
+                            <li>Załamanie akcji kredytowej</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="stopy-tab" class="tab-content forecast-content">
+                <div class="card">
+                    <h3>Prognozy stóp procentowych NBP</h3>
+                    
+                    <div class="grid" style="margin-top: 1rem;">
+                        <div class="stat-box">
+                            <div class="stat-number">7,50%</div>
+                            <div class="stat-label">Aktualna stopa referencyjna</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">6,5-7,0%</div>
+                            <div class="stat-label">Prognoza na koniec 2026</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">5,5-6,5%</div>
+                            <div class="stat-label">Prognoza na 2027</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4>Możliwe scenariusze:</h4>
+                        <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                            <li><strong>Gołębi (łagodny):</strong> Szybkie obniżki stóp, wzrost akcji kredytowej</li>
+                            <li><strong>Neutralny:</strong> Stopniowe obniżki o 25-50 pb rocznie</li>
+                            <li><strong>Jastrzębi (restrykcyjny):</strong> Utrzymanie wysokich stóp lub podwyżki</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-info" style="margin-top: 1.5rem;">
+                        <strong>💡 Wpływ na rynek:</strong> Każda obniżka stóp o 1% zwiększa zdolność kredytową o około 10-15%.
+                    </div>
+                </div>
+            </div>
+
+            <div id="inflacja-tab" class="tab-content forecast-content">
+                <div class="card">
+                    <h3>Prognozy inflacji</h3>
+                    
+                    <div class="grid" style="margin-top: 1rem;">
+                        <div class="stat-box">
+                            <div class="stat-number">~4,5%</div>
+                            <div class="stat-label">Inflacja w 2025</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">~3,5%</div>
+                            <div class="stat-label">Prognoza na 2026</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">~2,5%</div>
+                            <div class="stat-label">Prognoza na 2027</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4>Wpływ inflacji na rynek nieruchomości:</h4>
+                        <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                            <li><strong>Wysoka inflacja:</strong> Nieruchomości jako ochrona kapitału, wzrost cen</li>
+                            <li><strong>Umiarkowana inflacja:</strong> Stabilizacja rynku, umiarkowany wzrost</li>
+                            <li><strong>Niska inflacja:</strong> Możliwość obniżek stóp, wzrost akcji kredytowej</li>
+                        </ul>
+                    </div>
+
+                    <div class="alert alert-warning" style="margin-top: 1.5rem;">
+                        <strong>⚠️ Uwaga:</strong> Nieruchomości historycznie chronią przed inflacją, ale nie gwarantują zysku. W krótkim terminie ceny mogą spadać.
+                    </div>
+                </div>
+            </div>
+
+            <div id="gospodarka-tab" class="tab-content forecast-content">
+                <div class="card">
+                    <h3>Prognozy gospodarcze i ich wpływ na rynek</h3>
+                    
+                    <div class="comparison-grid">
+                        <div class="scenario-card">
+                            <h4>📈 Wzrost PKB</h4>
+                            <p style="font-size: 1.3rem; color: var(--success-color); font-weight: bold;">2,5-3,5%</p>
+                            <small>Prognoza na 2026-2027</small>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Stabilny wzrost wspiera popyt na mieszkania</p>
+                        </div>
+
+                        <div class="scenario-card">
+                            <h4>💼 Bezrobocie</h4>
+                            <p style="font-size: 1.3rem; color: var(--accent-color); font-weight: bold;">5,0-6,5%</p>
+                            <small>Prognoza na 2026-2027</small>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Niskie bezrobocie utrzymuje popyt</p>
+                        </div>
+
+                        <div class="scenario-card">
+                            <h4>💰 Wzrost płac</h4>
+                            <p style="font-size: 1.3rem; color: var(--success-color); font-weight: bold;">6-8%</p>
+                            <small>Prognoza na 2026-2027</small>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Rosnące zarobki zwiększają zdolność kredytową</p>
+                        </div>
+
+                        <div class="scenario-card">
+                            <h4>🏗️ Koszty budowy</h4>
+                            <p style="font-size: 1.3rem; color: var(--danger-color); font-weight: bold;">+8-12%</p>
+                            <small>Roczny wzrost</small>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Wzrost kosztów ogranicza podaż nowych mieszkań</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h4>Kluczowe czynniki wpływające na rynek:</h4>
+                        <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                            <li><strong>Sytuacja geopolityczna:</strong> Wojna na Ukrainie, ceny energii</li>
+                            <li><strong>Polityka energetyczna:</strong> Transformacja energetyczna, koszty ogrzewania</li>
+                            <li><strong>Programy rządowe:</strong> "Bezpieczny Kredyt 2%", inwestycje infrastrukturalne</li>
+                            <li><strong>Dostępność kredytów:</strong> Polityka banków, rekomendacje KNF</li>
+                            <li><strong>Migracje:</strong> Imigracja z Ukrainy, emigracja zarobkowa</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>🎯 Rekomendacje dla różnych grup</h2>
+            
+            <div class="grid">
+                <div class="card">
+                    <h3>👨‍🎓 Dla młodych osób (25-35 lat)</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Korzystaj z programów rządowych</li>
+                        <li>Rozważ mniejsze mieszkanie na start</li>
+                        <li>Buduj historię kredytową</li>
+                        <li>Oszczędzaj na wkład własny</li>
+                        <li>Sprawdź oferty TBS</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>👨‍👩‍👧‍👦 Dla rodzin z dziećmi</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Szukaj mieszkań 3-4 pokojowych</li>
+                        <li>Korzystaj z ulg podatkowych</li>
+                        <li>Rozważ lokalizację blisko szkół</li>
+                        <li>Sprawdź programy dla rodzin</li>
+                        <li>Planuj długoterminowo</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>💼 Dla inwestorów</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Analizuj rentowność wynajmu</li>
+                        <li>Rozważ miasta akademickie</li>
+                        <li>Dywersyfikuj portfel</li>
+                        <li>Śledź prognozy rynkowe</li>
+                        <li>Konsultuj z ekspertami</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>👴 Dla seniorów</h3>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li>Rozważ mieszkania parterowe</li>
+                        <li>Sprawdź oferty mieszkań komunalnych</li>
+                        <li>Korzystaj z programów socjalnych</li>
+                        <li>Planuj dostępność usług</li>
+                        <li>Rozważ reverse mortgage</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>📚 Źródła informacji i dalsza edukacja</h2>
+            
+            <div class="card">
+                <h3>Oficjalne źródła danych</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li><strong>Główny Urząd Statystyczny (GUS)</strong> - dane demograficzne, ceny mieszkań</li>
+                    <li><strong>Narodowy Bank Polski (NBP)</strong> - raporty o rynku nieruchomości, stopy procentowe</li>
+                    <li><strong>KNF (Komisja Nadzoru Finansowego)</strong> - rekomendacje dla banków</li>
+                    <li><strong>Ministerstwo Rozwoju</strong> - programy rządowe</li>
+                    <li><strong>Urzędy miast i gmin</strong> - oferty mieszkań komunalnych i społecznych</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Portale nieruchomości</h3>
+                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                    <li>Otodom, OLX Nieruchomości, Gratka, Morizon</li>
+                    <li>Portale banków - kalkulatory kredytowe</li>
+                    <li>Porównywarki ofert kredytowych</li>
+                    <li>Fora i grupy dyskusyjne</li>
+                </ul>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>💡 Ważne:</strong> Przed podjęciem decyzji o zakupie mieszkania skonsultuj się z doradcą finansowym, prawnikiem i ekspertem rynku nieruchomości. Każda sytuacja jest indywidualna.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Analiza Rynku Nieruchomości w Polsce</strong></p>
+            <p style="margin-top: 0.5rem; color: var(--text-secondary);">Strona edukacyjna i informacyjna</p>
+            
+            <div class="author-info">
+                <p><strong>Autor:</strong> Damian Kita</p>
+                <p><a href="https://linktr.ee/kitadamian" target="_blank">🔗 linktr.ee/kitadamian</a></p>
+            </div>
+
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                <small style="color: var(--text-secondary);">
+                    © 2026 | Dane przedstawione na stronie mają charakter przykładowy i edukacyjny. 
+                    Dla aktualnych informacji skontaktuj się z odpowiednimi instytucjami.
+                </small>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = newTheme === 'dark' ? '☀️ Tryb jasny' : '🌙 Tryb ciemny';
+            
+            localStorage.setItem('theme', newTheme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        if (savedTheme === 'dark') {
+            document.querySelector('.theme-toggle').textContent = '☀️ Tryb jasny';
+        }
+
+        // Tab functionality
+        function showTab(tabId) {
+            const allTabs = document.querySelectorAll('.tab-content');
+            const allButtons = document.querySelectorAll('.tabs .tab');
+            
+            allTabs.forEach(tab => tab.classList.remove('active'));
+            allButtons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showForecastTab(tabId) {
+            const allContents = document.querySelectorAll('.forecast-content');
+            const allButtons = document.querySelectorAll('#prognozy .tabs .tab');
+            
+            allContents.forEach(content => content.classList.remove('active'));
+            allButtons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Credit calculator
+        function calculateCredit() {
+            const income = parseFloat(document.getElementById('income').value) || 0;
+            const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+            const downpayment = parseFloat(document.getElementById('downpayment').value) || 0;
+            const period = parseInt(document.getElementById('period').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100 / 12;
+            
+            // Calculate available monthly amount for credit (60% of free cash flow)
+            const freeCashFlow = income - expenses;
+            const maxMonthlyPayment = freeCashFlow * 0.6;
+            
+            // Calculate max credit amount using annuity formula
+            const months = period * 12;
+            const maxCredit = maxMonthlyPayment * ((Math.pow(1 + rate, months) - 1) / (rate * Math.pow(1 + rate, months)));
+            
+            // Total property value
+            const totalPropertyValue = maxCredit + downpayment;
+            
+            // Display results
+            const resultDiv = document.getElementById('result');
+            const resultContent = document.getElementById('resultContent');
+            
+            resultContent.innerHTML = `
+                <div class="grid">
+                    <div>
+                        <strong>Maksymalna rata miesięczna:</strong><br>
+                        <span style="font-size: 1.5rem; color: var(--success-color);">${Math.round(maxMonthlyPayment).toLocaleString()} zł</span>
+                    </div>
+                    <div>
+                        <strong>Maksymalna kwota kredytu:</strong><br>
+                        <span style="font-size: 1.5rem; color: var(--success-color);">${Math.round(maxCredit).toLocaleString()} zł</span>
+                    </div>
+                    <div>
+                        <strong>Łączna wartość nieruchomości:</strong><br>
+                        <span style="font-size: 1.5rem; color: var(--success-color);">${Math.round(totalPropertyValue).toLocaleString()} zł</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem;">
+                    <strong>Analiza:</strong><br>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        <li>Wolne środki miesięcznie: ${Math.round(freeCashFlow).toLocaleString()} zł</li>
+                        <li>Zalecana rata (60% wolnych środków): ${Math.round(maxMonthlyPayment).toLocaleString()} zł</li>
+                        <li>Okres kredytowania: ${period} lat (${months} miesięcy)</li>
+                        <li>Całkowity koszt odsetek: ${Math.round(maxMonthlyPayment * months - maxCredit).toLocaleString()} zł</li>
+                    </ul>
+                </div>
+                <div class="alert alert-warning" style="margin-top: 1rem;">
+                    <strong>⚠️ Pamiętaj:</strong> To jest szacunkowa kalkulacja. Rzeczywista zdolność kredytowa zależy od wielu czynników: historii kredytowej, wieku, rodzaju zatrudnienia, innych zobowiązań. Skonsultuj się z doradcą finansowym.
+                </div>
+            `;
+            
+            resultDiv.style.display = 'block';
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .stat-box').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s, transform 0.6s';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
